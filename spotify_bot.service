@@ -1,0 +1,15 @@
+[Unit]
+Description=Spotify Downloader Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/spotify_bot
+Environment=BOT_TOKEN=YOUR_BOT_TOKEN_HERE
+ExecStart=/root/spotify_bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
